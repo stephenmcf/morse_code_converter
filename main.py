@@ -16,9 +16,6 @@ MORSE_CODE_DICT = { 'A':'.-', 'B':'-...',
                     '0':'-----', ', ':'--..--', '.':'.-.-.-',
                     '?':'..--..', '/':'-..-.', '-':'-....-',
                     '(':'-.--.', ')':'-.--.-'}
-# global variable initialised - used to exit program at user request
-end_program = "N"
-
 
 def encode(text):
     """
@@ -61,37 +58,34 @@ def decode(text):
 
     print(f"\nYour decoded text is:\n{decoded_text}\n\n")
 
-def text_input():
+def main():
     """
-    Function to run user input and to be repeated until used enters exit into input.
-    On EXIT input sets global function to "Y" stop while condition to end program
+    Function to run user input and to be repeated using while loop until used enters exit into input.
     uppercases input to stop input case sensitivity.
 
     Returns : runs encode or decode function or exits program based on input.
     """
-    global end_program
-    action = input("Would you like to encode or decode or exit?\n").upper()
-    input_msg=""
+    # Prints welcome on Run
+    print("Welcome to the Morse Code Converter\n")
 
-    if action == "DECODE" :
-        input_msg = "Please enter below the morse code with spaces between each letter and / between each word you want to decode\n"
-    elif action == "ENCODE" :
-        input_msg = "Please enter the text that you want to encode using morse code."
-    elif action == "EXIT":
-        return
-    else:
-        print("Incorrect action entered.")
-        end_program = "Y"
-        return
-    text = input(f"\n\n{input_msg}\n").upper()
-    if action == "ENCODE":
-        encode(text)
-    elif action == "DECODE":
-        decode(text+" ")
+    while True:
 
-# Prints welcome on Run
-print("Welcome to the Morse Code Converter\n")
+        action = input("Would you like to encode or decode or exit?\n").upper()
+        input_msg=""
+        if action == "DECODE" :
+            input_msg = "Please enter below the morse code with spaces between each letter and / between each word you want to decode\n"
+        elif action == "ENCODE" :
+            input_msg = "Please enter the text that you want to encode using morse code."
+        elif action == "EXIT":
+            return False
+        else:
+            print("Incorrect action entered.")
+            return True
+        text = input(f"\n\n{input_msg}\n").upper()
+        if action == "ENCODE":
+            encode(text)
+        elif action == "DECODE":
+            decode(text+" ")
 
-#loops text input function till global parameter set to Y when user enters Exit on action input.
-while end_program == "N":
-    text_input()
+if __name__ == "__main__" :
+    main()
